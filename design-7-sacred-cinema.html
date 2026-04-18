@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Word Restored — Sacred Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:#0D0D0D; --char:#1A1A1A; --char2:#242424; --char3:#303030;
+      --gold:#D4AF37; --gold-dim:#9B7F29; --gold-light:#EDD47A;
+      --blush:#E8C4B8; --blush-dim:rgba(232,196,184,.6);
+      --cream:#F5EBE0;
+      --text:rgba(230,220,210,.88); --text-muted:rgba(230,220,210,.5);
+      --glass:rgba(255,255,255,.06); --glass-border:rgba(255,255,255,.1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Crimson Pro',Georgia,serif;background:var(--dark);color:var(--text);line-height:1.75;overflow-x:hidden}
+
+    /* Film grain */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.032;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+
+    a{color:var(--gold);text-decoration:none}
+    a:hover{color:var(--gold-light)}
+    h1,h2,h3,h4{font-family:'Cinzel',serif;line-height:1.2}
+
+    /* ── FLOATING NAV ── */
+    .floating-nav{position:fixed;top:1.5rem;right:1.75rem;z-index:500;display:flex;align-items:center;gap:.75rem}
+    .nav-pill{display:flex;align-items:center;gap:.1rem;background:rgba(13,13,13,.82);border:1px solid var(--glass-border);border-radius:40px;padding:.35rem .65rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .nav-pill a{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(230,220,210,.6);text-decoration:none;padding:.3rem .6rem;border-radius:20px;transition:all .2s;white-space:nowrap}
+    .nav-pill a:hover{color:var(--gold);background:rgba(212,175,55,.08)}
+    .nav-pill .cta-pill{color:var(--gold);background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.25)}
+    .nav-pill .cta-pill:hover{background:rgba(212,175,55,.22)}
+    .nav-site-name{font-family:'Cinzel Decorative',serif;font-size:.7rem;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
+    .mobile-menu-btn{display:none;background:rgba(13,13,13,.85);border:1px solid var(--glass-border);border-radius:50%;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;color:var(--text);cursor:pointer;backdrop-filter:blur(12px)}
+    .mobile-nav{display:none;position:fixed;inset:0;background:rgba(13,13,13,.97);z-index:499;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{font-family:'Cinzel',serif;font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(230,220,210,.7);text-decoration:none;transition:color .2s}
+    .mobile-nav a:hover{color:var(--gold)}
+    .mobile-nav .close-btn{position:absolute;top:1.5rem;right:1.75rem;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.5rem;padding:.5rem}
+    @media(max-width:800px){
+      .nav-pill{display:none}
+      .mobile-menu-btn{display:flex}
+    }
+
+    /* ── HERO ── */
+    .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+    /* Letterbox bars */
+    .hero::before,.hero::after{content:'';position:absolute;left:0;right:0;height:clamp(40px,6vh,80px);background:var(--dark);z-index:3;pointer-events:none}
+    .hero::before{top:0}
+    .hero::after{bottom:0}
+    /* Background */
+    .hero-bg{position:absolute;inset:0;z-index:1}
+    .hero-img-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;border:none;background:linear-gradient(160deg,#1a1208 0%,#0d0d0d 50%,#0a0e14 100%)}
+    .hero-img-ph svg{width:3.5rem;height:3.5rem;opacity:.2;color:var(--gold)}
+    .hero-img-ph-label{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,55,.3)}
+    .hero-img-ph-sub{font-size:.78rem;color:rgba(255,255,255,.18);font-style:italic;font-family:'Crimson Pro',serif}
+    /* Add real image: replace .hero-img-ph with <img src="your-photo.jpg" style="width:100%;height:100%;object-fit:cover"> */
+    .hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(to bottom,rgba(13,13,13,.55) 0%,rgba(13,13,13,.3) 40%,rgba(13,13,13,.7) 100%)}
+    .hero-content{position:relative;z-index:4;text-align:center;padding:0 1.5rem;max-width:820px}
+    .hero-eyebrow{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:.85}
+    .hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2rem,6vw,4.5rem);color:#fff;margin-bottom:1.25rem;text-shadow:0 4px 40px rgba(0,0,0,.8);line-height:1.15}
+    .hero-sub{font-family:'Crimson Pro',serif;font-size:clamp(1.05rem,2.2vw,1.35rem);color:rgba(245,235,224,.75);margin-bottom:2.5rem;line-height:1.65;font-style:italic;max-width:560px;margin-left:auto;margin-right:auto}
+    .hero-ctas{display:flex;align-items:center;justify-content:center;gap:1.25rem;flex-wrap:wrap}
+    .btn-cinema{display:inline-flex;align-items:center;gap:.5rem;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .25s;padding:.85rem 2.25rem;border:1px solid transparent}
+    .btn-cinema-primary{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+    .btn-cinema-primary:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--dark);text-decoration:none}
+    .btn-cinema-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+    .btn-cinema-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7);color:#fff;text-decoration:none}
+    /* Scroll hint */
+    .hero-scroll{position:absolute;bottom:calc(clamp(40px,6vh,80px) + 1.5rem);left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.3)}
+    .hero-scroll span{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
+    .scroll-line{width:1px;height:2.5rem;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent);animation:scrollpulse 2.5s ease-in-out infinite}
+    @keyframes scrollpulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:.7;transform:scaleY(.8)}}
+
+    /* ── IMAGE DIVIDER STRIP ── */
+    .img-divider{position:relative;height:40vh;min-height:220px;overflow:hidden}
+    .img-divider-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;background:linear-gradient(135deg,#111 0%,#1a1a10 50%,#0d0d0d 100%)}
+    .img-divider-ph svg{width:2.5rem;height:2.5rem;opacity:.15;color:var(--gold)}
+    .img-divider-ph-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,55,.25)}
+    /* Replace .img-divider-ph with <img> for real photos */
+    .img-divider-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(13,13,13,.7) 0%,rgba(13,13,13,.2) 50%,rgba(13,13,13,.7) 100%)}
+    .img-divider-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+    .img-divider-quote{font-family:'Crimson Pro',serif;font-style:italic;font-size:clamp(1.1rem,2.5vw,1.6rem);color:rgba(245,235,224,.75);text-align:center;max-width:640px;padding:0 2rem;line-height:1.65}
+
+    /* ── IMG PLACEHOLDER (inline) ── */
+    .img-ph{width:100%;border:1px dashed rgba(212,175,55,.2);background:rgba(26,26,26,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;color:var(--gold-dim);position:relative}
+    .img-ph svg{width:2rem;height:2rem;opacity:.3}
+    .img-ph-label{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(212,175,55,.3);text-align:center;padding:0 .75rem}
+    .r-169{aspect-ratio:16/9} .r-219{aspect-ratio:21/9} .r-34{aspect-ratio:3/4}
+
+    /* ── LIVE WIDGET ── */
+    .live-section{position:relative;padding:5rem 1.5rem}
+    .live-section-bg{position:absolute;inset:0;background:var(--char);opacity:.9}
+    .live-inner{position:relative;z-index:1;max-width:900px;margin:0 auto}
+    .live-glass{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:2.5rem;border-radius:2px}
+    .state-toggle-cinema{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--glass-border)}
+    .state-toggle-cinema span{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+    .state-btn-c{font-family:'Cinzel',serif;font-size:.62rem;padding:.28rem .75rem;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(230,220,210,.5);cursor:pointer;transition:all .15s;letter-spacing:.08em;text-transform:uppercase}
+    .state-btn-c.active{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+    [data-state]{display:none}
+    [data-state].active{display:block}
+    .live-dot{width:.6rem;height:.6rem;border-radius:50%;background:#E53535;box-shadow:0 0 0 3px rgba(229,53,53,.3);animation:pulse 2s ease-in-out infinite;display:inline-block}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(229,53,53,.3)}50%{box-shadow:0 0 0 8px rgba(229,53,53,.06)}}
+    .live-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem}
+    .live-label{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#E53535}
+    .live-headline{font-family:'Cinzel',serif;font-size:clamp(1.2rem,2.5vw,1.8rem);color:#fff;margin-bottom:.5rem}
+    .live-sub{font-style:italic;color:var(--text-muted);margin-bottom:1.5rem;font-size:.95rem}
+    .live-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+    .btn-zoom-c{display:inline-flex;align-items:center;gap:.5rem;background:#2D8CFF;color:#fff;border:none;padding:.8rem 1.75rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s}
+    .btn-zoom-c:hover{background:#1a70e0;text-decoration:none;color:#fff}
+    .btn-jitsi-c{font-family:'Crimson Pro',serif;font-size:.88rem;color:rgba(230,220,210,.55);text-decoration:none;border-bottom:1px solid rgba(230,220,210,.2);padding-bottom:1px}
+    .btn-jitsi-c:hover{color:rgba(230,220,210,.88);text-decoration:none}
+    .starting-chip-c{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;background:var(--gold);color:var(--dark);padding:.2rem .75rem;display:inline-block;margin-bottom:.85rem}
+    .cd-row{display:flex;gap:.75rem;align-items:baseline;margin-bottom:1.4rem}
+    .cd-unit .num{font-family:'Cinzel Decorative',serif;font-size:2.5rem;line-height:1;color:var(--gold)}
+    .cd-unit .lbl{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+    .cd-sep{font-family:'Cinzel',serif;font-size:1.8rem;color:rgba(212,175,55,.35);padding-bottom:.4rem}
+    .remind-row{display:flex;gap:0;margin-top:1rem}
+    .remind-row input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-right:none;color:#fff;padding:.72rem 1rem;font-family:'Crimson Pro',serif;font-size:.9rem;outline:none}
+    .remind-row input::placeholder{color:rgba(255,255,255,.28);font-style:italic}
+    .remind-row input:focus{border-color:rgba(212,175,55,.4)}
+    .remind-row button{background:var(--gold);color:var(--dark);border:none;padding:.72rem 1.25rem;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+    .remind-row button:hover{background:var(--gold-light)}
+    .cal-link{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--gold-dim);text-decoration:none;border-bottom:1px solid rgba(212,175,55,.2);padding-bottom:1px;display:inline-block;margin-top:.75rem}
+    .cal-link:hover{color:var(--gold);text-decoration:none}
+
+    /* ── SECTION WRAPPER ── */
+    .section{max-width:1200px;margin:0 auto;padding:5rem 1.5rem}
+    .section-head{margin-bottom:3rem;text-align:center}
+    .section-eyebrow{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:.75}
+    .section-head h2{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3vw,2.3rem);color:#fff}
+    .section-rule-gold{width:4rem;height:1px;background:var(--gold-dim);margin:.85rem auto 0;opacity:.5}
+
+    /* ── STUDY NOTES CAROUSEL ── */
+    .carousel-wrap{position:relative;overflow:hidden}
+    .carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1.5rem;padding:0 1.5rem 1.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+    .carousel::-webkit-scrollbar{display:none}
+    .carousel:active{cursor:grabbing}
+    .carousel-item{flex:0 0 320px;scroll-snap-align:start}
+    .tag-filters-c{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+    .tag-filter-c{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(212,175,55,.25);color:rgba(212,175,55,.55);padding:.25rem .75rem;cursor:pointer;background:transparent;transition:all .15s}
+    .tag-filter-c:hover,.tag-filter-c.active{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+    .note-card-c{background:var(--char);border:1px solid var(--glass-border);height:100%}
+    .note-card-c .img-ph{margin-bottom:0}
+    .note-card-c-body{padding:1.25rem}
+    .note-tag-c{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.4rem}
+    .note-headline-c{font-family:'Cinzel',serif;font-size:.95rem;color:#fff;margin-bottom:.4rem;line-height:1.4}
+    .note-byline-c{font-size:.78rem;color:var(--text-muted);font-style:italic;margin-bottom:.5rem}
+    .note-excerpt-c{font-size:.88rem;color:var(--text-muted);line-height:1.65}
+    .carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(13,13,13,.75);border:1px solid var(--glass-border);color:#fff;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;backdrop-filter:blur(8px);transition:all .2s}
+    .carousel-arrow:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+    .carousel-arrow.prev{left:0} .carousel-arrow.next{right:0}
+    .load-more-c{text-align:center;margin-top:2rem}
+
+    /* ── RECORDINGS ── */
+    .rec-grid-c{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+    .rec-card-c{background:var(--char);border:1px solid var(--glass-border);overflow:hidden}
+    .rec-card-c .img-ph{margin-bottom:0}
+    .rec-card-c-body{padding:1.1rem 1.25rem}
+    .rec-tag-c{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+    .rec-title-c{font-family:'Cinzel',serif;font-size:.9rem;color:#fff;margin-bottom:.25rem;line-height:1.4}
+    .rec-meta-c{font-size:.78rem;color:var(--text-muted);font-style:italic;margin-bottom:.35rem}
+    .rec-desc-c{font-size:.85rem;color:var(--text-muted);line-height:1.6}
+
+    /* ── PODCAST ── */
+    .pod-section{background:var(--char);border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border)}
+    .pod-inner{max-width:1200px;margin:0 auto;padding:5rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .pod-player-c{background:var(--dark);border:1px solid var(--glass-border);padding:2rem}
+    .pod-ep-label-c{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.45rem}
+    .pod-ep-title-c{font-family:'Cinzel',serif;font-size:1.05rem;color:#fff;margin-bottom:1rem;line-height:1.4}
+    .pod-controls-c{display:flex;align-items:center;gap:.85rem;margin-bottom:1rem}
+    .play-btn-c{width:3rem;height:3rem;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+    .play-btn-c:hover{background:var(--gold-light)}
+    .play-btn-c svg{width:1rem;height:1rem;fill:var(--dark);margin-left:2px}
+    .waveform-canvas{flex:1;height:48px;cursor:pointer}
+    .pod-time-c{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.06em;color:var(--text-muted);white-space:nowrap}
+    .pod-platforms-c{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--glass-border)}
+    .plat-link-c{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);border:1px solid rgba(255,255,255,.12);padding:.3rem .8rem;text-decoration:none;transition:all .2s}
+    .plat-link-c:hover{color:var(--gold);border-color:rgba(212,175,55,.4);text-decoration:none}
+    .pod-info-c h3{font-family:'Cinzel',serif;font-size:1.5rem;color:#fff;margin-bottom:1rem}
+    .pod-info-c p{font-size:.95rem;color:var(--text-muted);line-height:1.75;margin-bottom:.9rem}
+    .rss-link-c{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(212,175,55,.3);padding-bottom:2px;text-decoration:none}
+    .rss-link-c:hover{color:var(--gold-light);text-decoration:none}
+
+    /* ── SUBSCRIBE ── */
+    .subscribe-c{max-width:1200px;margin:0 auto;padding:5rem 1.5rem;text-align:center}
+    .subscribe-c h2{font-family:'Cinzel',serif;font-size:clamp(1.4rem,2.8vw,2.1rem);color:#fff;margin-bottom:.85rem}
+    .subscribe-c p{font-size:1rem;color:var(--text-muted);line-height:1.75;max-width:540px;margin:0 auto 2rem;font-style:italic}
+    .sub-form-c{display:flex;gap:0;max-width:480px;margin:0 auto}
+    .sub-form-c input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-right:none;color:#fff;padding:.85rem 1.1rem;font-family:'Crimson Pro',serif;font-size:.95rem;outline:none}
+    .sub-form-c input::placeholder{color:rgba(255,255,255,.3);font-style:italic}
+    .sub-form-c input:focus{border-color:rgba(212,175,55,.4)}
+    .sub-form-c button{background:var(--gold);color:var(--dark);border:none;padding:.85rem 1.5rem;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;white-space:nowrap}
+    .sub-form-c button:hover{background:var(--gold-light)}
+    .sub-links-c{display:flex;align-items:center;justify-content:center;gap:1.25rem;margin-top:1.5rem;flex-wrap:wrap}
+    .sub-links-c a{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color .2s}
+    .sub-links-c a:hover{color:var(--gold)}
+    .sub-links-c span{color:rgba(255,255,255,.15)}
+
+    /* ── ABOUT SPLIT ── */
+    .about-split{display:grid;grid-template-columns:1fr 1fr;min-height:75vh}
+    .about-portrait-side{position:relative;overflow:hidden}
+    .about-portrait-ph{width:100%;height:100%;min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(160deg,#1a1208 0%,#111 100%);border-right:1px solid var(--glass-border)}
+    .about-portrait-ph svg{width:4rem;height:4rem;opacity:.18;color:var(--gold)}
+    .about-portrait-ph-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,175,55,.25);text-align:center;padding:0 1.5rem}
+    .about-portrait-ph-sub{font-family:'Crimson Pro',serif;font-size:.82rem;color:rgba(255,255,255,.15);font-style:italic}
+    /* Replace .about-portrait-ph with <img src style="width:100%;height:100%;object-fit:cover"> */
+    .about-text-side{background:var(--char);padding:5rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+    .about-eyebrow{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:1.5rem}
+    .about-text-side h2{font-family:'Cinzel',serif;font-size:clamp(1.4rem,2.8vw,2.2rem);color:#fff;margin-bottom:1.25rem;line-height:1.25}
+    .about-text-side p{font-size:.97rem;color:var(--text-muted);line-height:1.82;margin-bottom:.9rem}
+    .about-pull-c{font-style:italic;font-size:1.15rem;color:var(--blush-dim);border-left:3px solid var(--gold-dim);padding-left:1.25rem;margin:1.5rem 0;line-height:1.65}
+
+    /* ── FOOTER ── */
+    .site-footer-c{background:#080808;border-top:1px solid var(--glass-border);color:rgba(230,220,210,.4);padding:3rem 1.5rem 2rem}
+    .footer-inner-c{max-width:1200px;margin:0 auto}
+    .footer-mast-c{text-align:center;padding-bottom:2rem;margin-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.06)}
+    .footer-mast-c .site-name-c{font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:var(--gold);display:block;margin-bottom:.3rem}
+    .footer-mast-sub-c{font-family:'Crimson Pro',serif;font-style:italic;font-size:.85rem;color:rgba(230,220,210,.28)}
+    .footer-cols-c{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2rem}
+    .footer-col-head-c{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,175,55,.35);margin-bottom:.85rem}
+    .footer-nav-list-c{list-style:none}
+    .footer-nav-list-c li{margin-bottom:.35rem}
+    .footer-nav-list-c a{font-family:'Crimson Pro',serif;font-size:.88rem;color:rgba(230,220,210,.38);text-decoration:none;transition:color .2s}
+    .footer-nav-list-c a:hover{color:rgba(230,220,210,.82)}
+    .footer-email-c{display:flex;gap:0}
+    .footer-email-c input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-right:none;color:#fff;padding:.48rem .7rem;font-family:'Crimson Pro',serif;font-size:.82rem;outline:none}
+    .footer-email-c input::placeholder{color:rgba(255,255,255,.2);font-style:italic}
+    .footer-email-c button{background:var(--gold);color:var(--dark);border:none;padding:.48rem .85rem;font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .footer-social-c{display:flex;gap:.55rem;margin-top:.75rem}
+    .footer-social-c a{width:1.8rem;height:1.8rem;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:.6rem;text-decoration:none;transition:all .2s}
+    .footer-social-c a:hover{border-color:rgba(212,175,55,.4);color:var(--gold)}
+    .footer-bottom-c{border-top:1px solid rgba(255,255,255,.06);padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;font-size:.72rem;font-family:'Crimson Pro',serif}
+    .footer-rss-c a{color:var(--gold-dim);text-decoration:none}
+    .footer-rss-c a:hover{color:var(--gold);text-decoration:underline}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .rec-grid-c{grid-template-columns:1fr}
+      .pod-inner{grid-template-columns:1fr;gap:2.5rem}
+      .about-split{grid-template-columns:1fr}
+      .about-portrait-ph{min-height:340px}
+      .about-text-side{padding:3rem 1.75rem}
+      .footer-cols-c{grid-template-columns:1fr 1fr}
+      .live-glass{padding:1.75rem}
+    }
+    @media(max-width:580px){
+      .carousel-item{flex:0 0 280px}
+      .footer-cols-c{grid-template-columns:1fr}
+      .hero-title{font-size:1.85rem}
+      .sub-form-c{flex-direction:column}
+      .sub-form-c input,.sub-form-c button{width:100%;border-right:1px solid rgba(255,255,255,.15)}
+      .sub-form-c input{border-bottom:none;border-right:1px solid rgba(255,255,255,.15)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING NAV -->
+<nav class="floating-nav" aria-label="Main navigation">
+  <button class="mobile-menu-btn" aria-label="Open menu" onclick="document.getElementById('mobile-nav').classList.add('open')">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <div class="nav-pill" role="list">
+    <span class="nav-site-name">The Word Restored</span>
+    <a href="#study-notes" role="listitem">Notes</a>
+    <a href="#recordings" role="listitem">Archive</a>
+    <a href="#podcast" role="listitem">Podcast</a>
+    <a href="#about" role="listitem">About</a>
+    <a href="#subscribe" class="cta-pill" role="listitem">Subscribe</a>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Navigation menu">
+  <button class="close-btn" aria-label="Close menu" onclick="document.getElementById('mobile-nav').classList.remove('open')">&times;</button>
+  <a href="#">Home</a>
+  <a href="#study-notes">Study Notes</a>
+  <a href="#recordings">Recordings</a>
+  <a href="#podcast">Podcast</a>
+  <a href="#about">About</a>
+  <a href="#subscribe">Subscribe</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true">
+    <!-- Replace this div with: <img src="your-setting-photo.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center"> -->
+    <div class="hero-img-ph" role="img" aria-label="Hero backdrop placeholder">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <div class="hero-img-ph-label">Hero backdrop &mdash; drop your setting photo here</div>
+      <div class="hero-img-ph-sub">Full-bleed · replace this div with an &lt;img&gt; tag</div>
+    </div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Every Sunday &middot; 7 PM &middot; Live on Zoom</div>
+    <h1 class="hero-title">The Word<br>Restored</h1>
+    <p class="hero-sub">A fresh look at scripture — for everyone who ever felt there was more to the story than what they were taught.</p>
+    <div class="hero-ctas">
+      <a href="#live-session" class="btn-cinema btn-cinema-primary">Join Live Session</a>
+      <a href="#recordings" class="btn-cinema btn-cinema-ghost">Watch Past Sessions</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<main>
+
+<!-- LIVE SESSION WIDGET -->
+<section class="live-section" id="live-session" aria-labelledby="live-head">
+  <div class="live-section-bg" aria-hidden="true"></div>
+  <div class="live-inner">
+    <div class="section-head" style="margin-bottom:2rem">
+      <div class="section-eyebrow">Session Status</div>
+      <h2 id="live-head" style="font-size:clamp(1.3rem,2.5vw,1.9rem);color:#fff">Live &amp; Upcoming Sessions</h2>
+      <div class="section-rule-gold"></div>
+    </div>
+    <div class="live-glass">
+      <div class="state-toggle-cinema" role="group" aria-label="Demo: toggle session state">
+        <span>Demo&nbsp;state:</span>
+        <button class="state-btn-c active" onclick="setCinemaState('a')">🔴 Live Now</button>
+        <button class="state-btn-c" onclick="setCinemaState('b')">🟡 Starting Soon</button>
+        <button class="state-btn-c" onclick="setCinemaState('c')">⚫ Next Session</button>
+      </div>
+
+      <!-- STATE A: LIVE -->
+      <div data-state="a" class="active">
+        <div class="live-row">
+          <span class="live-dot"></span>
+          <span class="live-label">Live Now</span>
+        </div>
+        <h3 class="live-headline">Session In Progress</h3>
+        <p class="live-sub">Join now — the study is streaming live on Zoom.</p>
+        <div class="live-btns">
+          <a href="#" class="btn-zoom-c">&#9654;&nbsp; Join on Zoom</a>
+          <a href="#" class="btn-jitsi-c">Zoom not working? &rarr; Join on Jitsi (backup)</a>
+        </div>
+      </div>
+
+      <!-- STATE B: SOON -->
+      <div data-state="b">
+        <div class="starting-chip-c">Starting Soon</div>
+        <h3 class="live-headline">Session Begins In</h3>
+        <div class="cd-row">
+          <div class="cd-unit"><div class="num" id="sc-h">00</div><div class="lbl">Hours</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="num" id="sc-m">00</div><div class="lbl">Minutes</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="num" id="sc-s">00</div><div class="lbl">Seconds</div></div>
+        </div>
+        <div class="live-btns">
+          <a href="#" class="btn-zoom-c">Join on Zoom &rarr;</a>
+          <a href="#" class="btn-jitsi-c">Backup: Join on Jitsi</a>
+        </div>
+        <a href="#" class="cal-link">+ Add to Calendar</a>
+      </div>
+
+      <!-- STATE C: NEXT -->
+      <div data-state="c">
+        <h3 class="live-headline">Next Session</h3>
+        <p class="live-sub" style="font-size:1.25rem;font-style:normal;color:#fff">Sunday, April 20 &middot; 7:00 PM</p>
+        <p class="live-sub">Online via Zoom &mdash; free and open to all</p>
+        <div class="remind-row">
+          <input type="email" placeholder="your@email.com" aria-label="Email address for reminder">
+          <button type="button">Get Reminded</button>
+        </div>
+        <a href="#recordings" class="cal-link">Browse past sessions &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE DIVIDER 1 -->
+<div class="img-divider" aria-hidden="true">
+  <!-- Replace div below with <img src="section-photo.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+  <div class="img-divider-ph">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <div class="img-divider-ph-label">Section backdrop &mdash; drop your image here</div>
+  </div>
+  <div class="img-divider-overlay"></div>
+  <div class="img-divider-text">
+    <p class="img-divider-quote">&ldquo;We approach the Bible with fresh eyes — drawing from a wide range of traditions to ask old questions in new ways.&rdquo;</p>
+  </div>
+</div>
+
+<!-- STUDY NOTES CAROUSEL -->
+<section class="section" id="study-notes" aria-labelledby="sn-head">
+  <div class="section-head">
+    <div class="section-eyebrow">Articles &amp; Commentary</div>
+    <h2 id="sn-head">Study Notes</h2>
+    <div class="section-rule-gold"></div>
+  </div>
+  <div class="tag-filters-c" role="group" aria-label="Filter topics">
+    <button class="tag-filter-c active" onclick="filterCarousel(this,'all')">All</button>
+    <button class="tag-filter-c" onclick="filterCarousel(this,'love')">Love</button>
+    <button class="tag-filter-c" onclick="filterCarousel(this,'restoration')">Restoration</button>
+    <button class="tag-filter-c" onclick="filterCarousel(this,'family')">Family</button>
+    <button class="tag-filter-c" onclick="filterCarousel(this,'prophecy')">Prophecy</button>
+    <button class="tag-filter-c" onclick="filterCarousel(this,'creation')">Creation</button>
+    <button class="tag-filter-c" onclick="filterCarousel(this,'practical')">Practical</button>
+  </div>
+  <div class="carousel-wrap">
+    <button class="carousel-arrow prev" aria-label="Previous" onclick="scrollCarousel(-1)">&#8592;</button>
+    <div class="carousel" id="notes-carousel" role="list">
+      <div class="carousel-item" role="listitem" data-tags="love restoration">
+        <div class="note-card-c">
+          <div class="img-ph r-169" role="img" aria-label="Article thumbnail">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div class="img-ph-label">Thumbnail</div>
+          </div>
+          <div class="note-card-c-body">
+            <div class="note-tag-c">Love &middot; Restoration</div>
+            <h3 class="note-headline-c">What Does Love Actually Demand of Us?</h3>
+            <div class="note-byline-c">April 6, 2025</div>
+            <p class="note-excerpt-c">The Greek word <em>agape</em> gets thrown around a lot. What does it call us to do, day by day, in our hardest relationships?</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="listitem" data-tags="family">
+        <div class="note-card-c">
+          <div class="img-ph r-169" role="img" aria-label="Article thumbnail">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div class="img-ph-label">Thumbnail</div>
+          </div>
+          <div class="note-card-c-body">
+            <div class="note-tag-c">Family</div>
+            <h3 class="note-headline-c">The Marriage Covenant Seen With New Eyes</h3>
+            <div class="note-byline-c">March 30, 2025</div>
+            <p class="note-excerpt-c">Scripture's vision of marriage is far richer — and stranger — than what we've been taught.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="listitem" data-tags="creation practical">
+        <div class="note-card-c">
+          <div class="img-ph r-169" role="img" aria-label="Article thumbnail">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div class="img-ph-label">Thumbnail</div>
+          </div>
+          <div class="note-card-c-body">
+            <div class="note-tag-c">Creation &middot; Practical Living</div>
+            <h3 class="note-headline-c">The Garden We Were Made For</h3>
+            <div class="note-byline-c">March 16, 2025</div>
+            <p class="note-excerpt-c">Genesis isn't just about origins. It's a blueprint for how we live in the world we have now.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item" role="listitem" data-tags="prophecy">
+        <div class="note-card-c">
+          <div class="img-ph r-169" role="img" aria-label="Article thumbnail">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div class="img-ph-label">Thumbnail</div>
+          </div>
+          <div class="note-card-c-body">
+            <div class="note-tag-c">Prophecy</div>
+            <h3 class="note-headline-c">Prophecy and Its Plain Meaning</h3>
+            <div class="note-byline-c">March 16, 2025</div>
+            <p class="note-excerpt-c">What happens when we read prophecy with fresh eyes and no agenda? The results are surprising.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-arrow next" aria-label="Next" onclick="scrollCarousel(1)">&#8594;</button>
+  </div>
+  <div class="load-more-c"><a href="#" class="btn-cinema btn-cinema-ghost" style="margin-top:1rem">View All Articles</a></div>
+</section>
+
+<!-- IMAGE DIVIDER 2 -->
+<div class="img-divider" aria-hidden="true">
+  <div class="img-divider-ph">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <div class="img-divider-ph-label">Section backdrop &mdash; drop your image here</div>
+  </div>
+  <div class="img-divider-overlay"></div>
+  <div class="img-divider-text">
+    <p class="img-divider-quote">&ldquo;Whether you grew up in the church or have never opened a Bible — you belong in this conversation.&rdquo;</p>
+  </div>
+</div>
+
+<!-- RECORDINGS -->
+<section class="section" id="recordings" aria-labelledby="rec-head">
+  <div class="section-head">
+    <div class="section-eyebrow">Video Archive</div>
+    <h2 id="rec-head">Past Recordings</h2>
+    <div class="section-rule-gold"></div>
+  </div>
+  <div class="rec-grid-c" role="list">
+    <article class="rec-card-c" role="listitem">
+      <div class="img-ph r-219" role="img" aria-label="Session recording">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <div class="img-ph-label">Session recording</div>
+      </div>
+      <div class="rec-card-c-body">
+        <div class="rec-tag-c">Love &amp; Restoration</div>
+        <h3 class="rec-title-c">The Prodigal Son — A Father's Perspective</h3>
+        <div class="rec-meta-c">April 13, 2025 &middot; 48 min</div>
+        <p class="rec-desc-c">Looking at the most-famous parable through the lens of a parent's unconditional love.</p>
+      </div>
+    </article>
+    <article class="rec-card-c" role="listitem">
+      <div class="img-ph r-219" role="img" aria-label="Session recording">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <div class="img-ph-label">Session recording</div>
+      </div>
+      <div class="rec-card-c-body">
+        <div class="rec-tag-c">Creation</div>
+        <h3 class="rec-title-c">In the Beginning — Creation and Its Purpose</h3>
+        <div class="rec-meta-c">April 6, 2025 &middot; 52 min</div>
+        <p class="rec-desc-c">Genesis 1 &amp; 2 as a vision of humanity's purpose and calling — not science vs. faith.</p>
+      </div>
+    </article>
+    <article class="rec-card-c" role="listitem">
+      <div class="img-ph r-219" role="img" aria-label="Session recording">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <div class="img-ph-label">Session recording</div>
+      </div>
+      <div class="rec-card-c-body">
+        <div class="rec-tag-c">Prophecy</div>
+        <h3 class="rec-title-c">Prophecy and Its Plain Meaning</h3>
+        <div class="rec-meta-c">March 30, 2025 &middot; 44 min</div>
+        <p class="rec-desc-c">Reading prophecy with fresh eyes — no agenda, no preconceived answers.</p>
+      </div>
+    </article>
+    <article class="rec-card-c" role="listitem">
+      <div class="img-ph r-219" role="img" aria-label="Session recording">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <div class="img-ph-label">Session recording</div>
+      </div>
+      <div class="rec-card-c-body">
+        <div class="rec-tag-c">Practical Living</div>
+        <h3 class="rec-title-c">Faith for Monday Morning</h3>
+        <div class="rec-meta-c">March 16, 2025 &middot; 39 min</div>
+        <p class="rec-desc-c">A practical conversation about what it looks like to live what we study.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="pod-section" id="podcast" aria-labelledby="pod-head">
+  <div class="pod-inner">
+    <div class="pod-player-c" aria-label="Podcast player">
+      <div class="pod-ep-label-c">Latest Episode &middot; Ep. 12</div>
+      <div class="pod-ep-title-c">&ldquo;The Prodigal Son &mdash; A Father&rsquo;s Perspective&rdquo;</div>
+      <div class="pod-controls-c">
+        <button class="play-btn-c" aria-label="Play episode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <canvas class="waveform-canvas" id="waveform" aria-hidden="true" width="260" height="48"></canvas>
+        <span class="pod-time-c">17:22 / 48:04</span>
+      </div>
+      <div class="pod-platforms-c">
+        <a href="#" class="plat-link-c" aria-label="Spotify">Spotify</a>
+        <a href="#" class="plat-link-c" aria-label="Apple Podcasts">Apple Podcasts</a>
+        <a href="#" class="plat-link-c" aria-label="RSS Feed">RSS Feed</a>
+      </div>
+    </div>
+    <div class="pod-info-c">
+      <div class="section-eyebrow" style="text-align:left;margin-bottom:1rem">Listen Anywhere</div>
+      <h3 id="pod-head">The Word Restored Podcast</h3>
+      <p>Every session, recorded and released as a podcast. The same honest, open conversation — on your schedule. New episodes every week. Free forever.</p>
+      <a href="#" class="rss-link-c" aria-label="Subscribe via RSS">Subscribe via RSS Feed</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE DIVIDER 3 -->
+<div class="img-divider" aria-hidden="true">
+  <div class="img-divider-ph">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <div class="img-divider-ph-label">Section backdrop &mdash; drop your image here</div>
+  </div>
+  <div class="img-divider-overlay"></div>
+  <div class="img-divider-text">
+    <p class="img-divider-quote">&ldquo;The questions you were told not to ask are often the most important ones.&rdquo;</p>
+  </div>
+</div>
+
+<!-- SUBSCRIBE -->
+<section id="subscribe" aria-labelledby="sub-head">
+  <div class="subscribe-c">
+    <div class="section-eyebrow">Stay Connected</div>
+    <h2 id="sub-head">Join the Conversation</h2>
+    <p>A note in your inbox each week — what we're studying, what questions came up, what's worth sitting with before Sunday.</p>
+    <div class="sub-form-c">
+      <input type="email" placeholder="your@email.com" aria-label="Email address">
+      <button type="button">Subscribe</button>
+    </div>
+    <div class="sub-links-c">
+      <a href="#" aria-label="RSS Feed">RSS Feed</a>
+      <span>&middot;</span>
+      <a href="#" aria-label="YouTube">YouTube</a>
+      <span>&middot;</span>
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <span>&middot;</span>
+      <a href="#" aria-label="Facebook">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT: FULL-BLEED SPLIT -->
+<section class="about-split" id="about" aria-labelledby="about-head">
+  <div class="about-portrait-side">
+    <!-- Replace this div with: <img src="host-portrait.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top center"> -->
+    <div class="about-portrait-ph" role="img" aria-label="Host portrait placeholder">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <div class="about-portrait-ph-label">Host portrait<br>drop photo here</div>
+      <div class="about-portrait-ph-sub">Replace div with &lt;img&gt; tag</div>
+    </div>
+  </div>
+  <div class="about-text-side">
+    <div class="about-eyebrow">About This Study</div>
+    <h2 id="about-head">A Fresh Perspective<br>on Ancient Text</h2>
+    <p>We approach the Bible with fresh eyes — drawing from a wide range of theological traditions to ask old questions in new ways. No academic gatekeeping. No insider jargon. Just honest engagement with ancient, remarkable texts.</p>
+    <blockquote class="about-pull-c">&ldquo;The questions you were told not to ask are often the most important ones.&rdquo;</blockquote>
+    <p>This study is for anyone who has ever felt there must be more to scripture than what they were taught. Whether you're a lifelong believer, a curious skeptic, or somewhere in between — you belong in this conversation.</p>
+    <a href="#subscribe" class="btn-cinema btn-cinema-primary" style="align-self:flex-start;margin-top:1.5rem">Join the Study</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer-c" aria-label="Site footer">
+  <div class="footer-inner-c">
+    <div class="footer-mast-c">
+      <span class="site-name-c">The Word Restored</span>
+      <div class="footer-mast-sub-c">A fresh look at scripture &mdash; for everyone</div>
+    </div>
+    <div class="footer-cols-c">
+      <div>
+        <div class="footer-col-head-c">Navigate</div>
+        <ul class="footer-nav-list-c" role="list">
+          <li><a href="#">Home</a></li>
+          <li><a href="#study-notes">Study Notes</a></li>
+          <li><a href="#recordings">Recordings</a></li>
+          <li><a href="#podcast">Podcast</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-head-c">Follow</div>
+        <ul class="footer-nav-list-c" role="list">
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">RSS Feed</a></li>
+          <li><a href="#">Apple Podcasts</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-head-c">Weekly Notes</div>
+        <div class="footer-email-c">
+          <input type="email" placeholder="your@email.com" aria-label="Subscribe to newsletter">
+          <button type="button">Go</button>
+        </div>
+        <div class="footer-social-c" aria-label="Social links">
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="RSS">RSS</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-c">
+      <span>&copy; 2025 The Word Restored. All rights reserved.</span>
+      <span class="footer-rss-c"><a href="#">Subscribe via RSS</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Widget state
+  function setCinemaState(s) {
+    document.querySelectorAll('[data-state]').forEach(el => el.classList.toggle('active', el.dataset.state === s));
+    document.querySelectorAll('.state-btn-c').forEach((b,i) => b.classList.toggle('active', ['a','b','c'][i] === s));
+  }
+
+  // Countdown
+  function updateCountdown() {
+    var target = new Date();
+    var daysUntilSun = (7 - target.getDay()) % 7 || 7;
+    target.setDate(target.getDate() + daysUntilSun);
+    target.setHours(19,0,0,0);
+    var diff = Math.max(0, Math.floor((target - new Date()) / 1000));
+    var h = Math.floor(diff/3600); diff %= 3600;
+    var m = Math.floor(diff/60); var s = diff % 60;
+    var p = function(n){ return String(n).padStart(2,'0'); };
+    var hEl=document.getElementById('sc-h'),mEl=document.getElementById('sc-m'),sEl=document.getElementById('sc-s');
+    if(hEl) hEl.textContent=p(h);
+    if(mEl) mEl.textContent=p(m);
+    if(sEl) sEl.textContent=p(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Carousel
+  function scrollCarousel(dir) {
+    var c = document.getElementById('notes-carousel');
+    c.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  }
+  function filterCarousel(btn, tag) {
+    document.querySelectorAll('.tag-filter-c').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.carousel-item').forEach(item => {
+      item.style.display = (tag === 'all' || (item.dataset.tags && item.dataset.tags.includes(tag))) ? '' : 'none';
+    });
+  }
+
+  // Waveform canvas
+  (function() {
+    var canvas = document.getElementById('waveform');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var bars = 52;
+    var progress = 0.35;
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      var bw = W / bars - 1.5;
+      for (var i = 0; i < bars; i++) {
+        var x = i * (bw + 1.5);
+        var h = 6 + Math.abs(Math.sin(i * 0.4 + 1) * (H * 0.35)) + Math.abs(Math.sin(i * 0.7) * (H * 0.25));
+        var played = (i / bars) < progress;
+        ctx.fillStyle = played ? '#D4AF37' : 'rgba(255,255,255,0.18)';
+        ctx.fillRect(x, (H - h) / 2, bw, h);
+      }
+    }
+    draw();
+    canvas.addEventListener('click', function(e) {
+      progress = e.offsetX / W;
+      draw();
+    });
+  })();
+
+  // Mobile nav close on link click
+  document.querySelectorAll('.mobile-nav a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('mobile-nav').classList.remove('open');
+    });
+  });
+
+  // Drag scroll carousel
+  var c = document.getElementById('notes-carousel');
+  if (c) {
+    var isDown = false, startX, scrollLeft;
+    c.addEventListener('mousedown', function(e) { isDown=true; startX=e.pageX-c.offsetLeft; scrollLeft=c.scrollLeft; });
+    c.addEventListener('mouseleave', function() { isDown=false; });
+    c.addEventListener('mouseup', function() { isDown=false; });
+    c.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      e.preventDefault();
+      c.scrollLeft = scrollLeft - (e.pageX - c.offsetLeft - startX);
+    });
+  }
+</script>
+</body>
+</html>
