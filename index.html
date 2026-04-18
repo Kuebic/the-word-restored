@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Word Restored — Design Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;background:#0F0F0F;color:#E5E5E5;min-height:100vh;padding:3rem 1.5rem}
+    .page-header{text-align:center;margin-bottom:3rem}
+    .badge{display:inline-block;background:#1A1A1A;color:#888;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border:1px solid #2A2A2A;border-radius:4px;margin-bottom:1.25rem}
+    .page-header h1{font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+    .page-header p{font-size:.9rem;color:#666;max-width:480px;margin:0 auto}
+    .designs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;max-width:1100px;margin:0 auto}
+    .design-card{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s;display:flex;flex-direction:column}
+    .design-card:hover{border-color:#444;transform:translateY(-2px)}
+    .design-preview{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:3rem}
+    /* Each design's preview swatch */
+    .preview-1{background:linear-gradient(145deg,#2C1810 0%,#5C3A28 40%,#C8860A 100%)}
+    .preview-2{background:linear-gradient(145deg,#4A7060 0%,#6B9080 50%,#CCE3D8 100%)}
+    .preview-3{background:linear-gradient(145deg,#0A1628 0%,#1E3558 60%,#F4A31A 100%)}
+    .preview-4{background:linear-gradient(145deg,#1C1C1C 0%,#3A3A3A 60%,#0057FF 100%)}
+    .preview-5{background:linear-gradient(145deg,#2D5016 0%,#5A8B38 50%,#C45E3E 100%)}
+    .design-preview-label{position:absolute;top:.75rem;left:.75rem;background:rgba(0,0,0,.5);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.1em;padding:.2rem .6rem;border-radius:3px;text-transform:uppercase;backdrop-filter:blur(4px)}
+    .design-info{padding:1.25rem;flex:1;display:flex;flex-direction:column}
+    .design-num{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#555;margin-bottom:.3rem}
+    .design-name{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+    .design-palette{display:flex;gap:.35rem;margin-bottom:.5rem;flex-wrap:wrap}
+    .swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+    .design-desc{font-size:.82rem;color:#777;line-height:1.65;margin-bottom:1rem;flex:1}
+    .design-fonts{font-size:.72rem;color:#555;margin-bottom:1rem}
+    .design-fonts span{color:#888;font-style:italic}
+    .open-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.65rem;background:#252525;color:#ccc;border:1px solid #333;border-radius:5px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .15s;cursor:pointer}
+    .open-btn:hover{background:#0057FF;color:#fff;border-color:#0057FF}
+    .footer-note{text-align:center;margin-top:3rem;font-size:.78rem;color:#444}
+    .footer-note a{color:#666;text-decoration:underline}
+    @media(max-width:480px){.designs-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">Design Review</div>
+  <h1>The Word Restored</h1>
+  <p>Five distinct homepage concepts. Click any card to open that design in full. Pick your favorite.</p>
+</div>
+
+<div class="designs-grid">
+
+  <!-- Design 1 -->
+  <div class="design-card">
+    <div class="design-preview preview-1">
+      <div class="design-preview-label">Recommended by host</div>
+      📚
+    </div>
+    <div class="design-info">
+      <div class="design-num">Design 01</div>
+      <div class="design-name">Cozy Scholar</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#F5EDD8" title="Warm cream"></div>
+        <div class="swatch" style="background:#C8860A" title="Amber"></div>
+        <div class="swatch" style="background:#2C1810" title="Walnut brown"></div>
+        <div class="swatch" style="background:#5C3A28" title="Mid-walnut"></div>
+      </div>
+      <div class="design-desc">Living-room bookshelf energy. Candle-lit, leather + linen. Warm serif typography, ornamental dividers, parchment textures. The most polished of the five — closest to the host's living-room vibe.</div>
+      <div class="design-fonts">Fonts: <span>Playfair Display + Lora</span></div>
+      <a href="design-1-cozy-scholar.html" class="open-btn" target="_blank">
+        Open Design 1 →
+      </a>
+    </div>
+  </div>
+
+  <!-- Design 2 -->
+  <div class="design-card">
+    <div class="design-preview preview-2">☕</div>
+    <div class="design-info">
+      <div class="design-num">Design 02</div>
+      <div class="design-name">Open Table</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#FAFAF8" title="Soft white"></div>
+        <div class="swatch" style="background:#6B9080" title="Sage green"></div>
+        <div class="swatch" style="background:#A4C3B2" title="Light sage"></div>
+        <div class="swatch" style="background:#2E2B27" title="Warm charcoal"></div>
+      </div>
+      <div class="design-desc">Sunday brunch energy. Welcoming, airy, community-first. Rounded cards, generous whitespace, sage-green accents. Friendly and approachable for newcomers and regulars alike.</div>
+      <div class="design-fonts">Fonts: <span>DM Serif Display + Nunito</span></div>
+      <a href="design-2-open-table.html" class="open-btn" target="_blank">Open Design 2 →</a>
+    </div>
+  </div>
+
+  <!-- Design 3 -->
+  <div class="design-card">
+    <div class="design-preview preview-3">🌅</div>
+    <div class="design-info">
+      <div class="design-num">Design 03</div>
+      <div class="design-name">Dawn Seeker</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#0A1628" title="Deep navy"></div>
+        <div class="swatch" style="background:#1E3558" title="Navy light"></div>
+        <div class="swatch" style="background:#F4A31A" title="Sunrise gold"></div>
+        <div class="swatch" style="background:#FF8C42" title="Warm sunrise"></div>
+      </div>
+      <div class="design-desc">Dark, dramatic, full of spiritual urgency. Deep navy background with sunrise gold typography. Early morning prayer aesthetic. Bold and memorable — the most visually striking of the five.</div>
+      <div class="design-fonts">Fonts: <span>Cormorant Garamond + Source Sans 3</span></div>
+      <a href="design-3-dawn-seeker.html" class="open-btn" target="_blank">Open Design 3 →</a>
+    </div>
+  </div>
+
+  <!-- Design 4 -->
+  <div class="design-card">
+    <div class="design-preview preview-4">🎙</div>
+    <div class="design-info">
+      <div class="design-num">Design 04</div>
+      <div class="design-name">Modern Word</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#FFFFFF" title="White"></div>
+        <div class="swatch" style="background:#1C1C1C" title="Charcoal"></div>
+        <div class="swatch" style="background:#0057FF" title="Electric blue"></div>
+        <div class="swatch" style="background:#F7F7F7" title="Off-white"></div>
+      </div>
+      <div class="design-desc">Podcast-era professionalism. Grid-forward, ultra-clean, digital-native. Syne display font with IBM Plex Sans body. Electric blue accents only. Appeals strongly to younger or tech-comfortable audiences.</div>
+      <div class="design-fonts">Fonts: <span>Syne + IBM Plex Sans</span></div>
+      <a href="design-4-modern-word.html" class="open-btn" target="_blank">Open Design 4 →</a>
+    </div>
+  </div>
+
+  <!-- Design 5 -->
+  <div class="design-card">
+    <div class="design-preview preview-5">🌿</div>
+    <div class="design-info">
+      <div class="design-num">Design 05</div>
+      <div class="design-name">Restored Garden</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#C45E3E" title="Terracotta"></div>
+        <div class="swatch" style="background:#2D5016" title="Forest green"></div>
+        <div class="swatch" style="background:#F7F3EC" title="Warm cream"></div>
+        <div class="swatch" style="background:#5A8B38" title="Forest light"></div>
+      </div>
+      <div class="design-desc">Organic, grounded, timeless. Terracotta and forest green with warm cream. Rounded corners, Spectral serif display, nature motifs woven through. Earthy and unhurried — restoration + nature imagery.</div>
+      <div class="design-fonts">Fonts: <span>Spectral + Karla</span></div>
+      <a href="design-5-restored-garden.html" class="open-btn" target="_blank">Open Design 5 →</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  All links are placeholders. Brand name "The Word Restored" is marked with <code>.site-name</code> class throughout for easy replacement.<br>
+  Countdown timer targets <strong>Sun, April 20, 2026 at 7:00 PM</strong> local time.
+</div>
+
+</body>
+</html>
