@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Word Restored - Pilgrim Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Marcellus&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #efe5d0;
+      --paper-deep: #e0d2b4;
+      --paper-dark: #cab996;
+      --ink: #23343a;
+      --ink-soft: #486167;
+      --teal: #50766e;
+      --teal-deep: #30524d;
+      --rust: #b8633c;
+      --rust-deep: #8f4729;
+      --gold: #907144;
+      --line: rgba(35, 52, 58, 0.16);
+      --shadow: 0 24px 48px rgba(35, 52, 58, 0.12);
+      --site-width: 1380px;
+      --site-name: "The Word Restored";
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(80, 118, 110, 0.16), transparent 24%),
+        radial-gradient(circle at 80% 10%, rgba(184, 99, 60, 0.12), transparent 18%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 25%),
+        var(--paper);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(35, 52, 58, 0.05) 0 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M20 120c22-18 48-18 70 0s48 18 70 0 48-18 70 0' fill='none' stroke='rgba(35,52,58,0.08)' stroke-width='1'/%3E%3Cpath d='M20 150c22-18 48-18 70 0s48 18 70 0 48-18 70 0' fill='none' stroke='rgba(35,52,58,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 18px 18px, 240px 240px;
+      opacity: 0.5;
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Marcellus", serif;
+      line-height: 1.08;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(239, 229, 208, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .mobile-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.1rem;
+    }
+    .mobile-brand .site-name {
+      font-size: 1.15rem;
+      color: var(--teal-deep);
+    }
+    .mobile-brand p {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .mobile-nav-toggle {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink);
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+    }
+    .mobile-nav-panel {
+      display: none;
+      padding: 0 1.1rem 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .mobile-nav-panel.open { display: block; }
+    .mobile-nav-panel nav {
+      display: grid;
+      gap: 0.55rem;
+      padding-top: 0.8rem;
+    }
+    .mobile-nav-panel a {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 0.7rem 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+
+    .atlas-shell {
+      max-width: var(--site-width);
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .route-rail {
+      position: sticky;
+      top: 1.25rem;
+      height: calc(100vh - 2.5rem);
+      padding: 1.3rem;
+      border: 1px solid rgba(48, 82, 77, 0.18);
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18)),
+        rgba(239, 229, 208, 0.88);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 1.1rem;
+      overflow: hidden;
+    }
+    .route-rail::after {
+      content: "";
+      position: absolute;
+      top: 8.1rem;
+      bottom: 8.6rem;
+      left: 2rem;
+      width: 1px;
+      background:
+        linear-gradient(180deg, rgba(48, 82, 77, 0.2), rgba(184, 99, 60, 0.55), rgba(48, 82, 77, 0.2));
+    }
+    .rail-head {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--rust);
+    }
+    .site-name {
+      font-family: "Marcellus", serif;
+    }
+    .rail-head .site-name {
+      font-size: 1.72rem;
+      color: var(--teal-deep);
+    }
+    .rail-head p {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+      max-width: 24ch;
+    }
+    .rail-nav {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .rail-nav a {
+      padding: 0.42rem 0.2rem 0.42rem 1.55rem;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: 0.76rem;
+      font-weight: 800;
+      position: relative;
+    }
+    .rail-nav a::before {
+      content: "";
+      position: absolute;
+      left: 0.45rem;
+      top: 50%;
+      width: 0.5rem;
+      height: 0.5rem;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      border: 2px solid var(--teal);
+      background: var(--paper);
+    }
+    .rail-nav a:hover,
+    .rail-nav a:focus-visible {
+      color: var(--rust-deep);
+      outline: none;
+    }
+    .emergency-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 22px;
+      padding: 1rem;
+      background: linear-gradient(160deg, rgba(48, 82, 77, 0.96), rgba(35, 52, 58, 0.96));
+      color: #f3ecdc;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .emergency-card small {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(243, 236, 220, 0.68);
+      font-weight: 800;
+    }
+    .live-pin {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background: #ff6f51;
+      box-shadow: 0 0 0 0 rgba(255, 111, 81, 0.6);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 111, 81, 0.6); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 111, 81, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 111, 81, 0); }
+    }
+    .emergency-card h2 {
+      font-size: 1.42rem;
+      color: #fff8eb;
+    }
+    .emergency-card p {
+      color: rgba(243, 236, 220, 0.74);
+      font-size: 0.95rem;
+    }
+    .rail-actions {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .rail-btn,
+    .pill-btn,
+    .atlas-btn,
+    .tag-chip,
+    .sort-chip {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .rail-btn:hover,
+    .pill-btn:hover,
+    .atlas-btn:hover,
+    .tag-chip:hover,
+    .sort-chip:hover {
+      transform: translateY(-1px);
+    }
+    .rail-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.82rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .rail-btn.primary {
+      background: var(--rust);
+      color: white;
+    }
+    .rail-btn.secondary {
+      border-color: rgba(255, 255, 255, 0.18);
+      color: white;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .rail-meta {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.7rem;
+      align-self: end;
+    }
+    .route-stops {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .route-stops li {
+      padding-left: 1.55rem;
+      position: relative;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .route-stops li::before {
+      content: "";
+      position: absolute;
+      left: 0.48rem;
+      top: 0.4rem;
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 999px;
+      background: var(--rust);
+    }
+    .route-stops strong {
+      display: block;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.71rem;
+    }
+
+    .main-route {
+      display: grid;
+      gap: 1.2rem;
+    }
+    .checkpoint {
+      position: relative;
+      border-radius: 34px;
+      padding: 2rem;
+      border: 1px solid rgba(48, 82, 77, 0.14);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.18)),
+        rgba(239, 229, 208, 0.74);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .checkpoint::before {
+      content: attr(data-stop);
+      position: absolute;
+      top: 1.25rem;
+      right: 1.35rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(48, 82, 77, 0.34);
+      font-weight: 800;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 800;
+      color: var(--rust);
+    }
+    .section-kicker::before {
+      content: "";
+      width: 1.2rem;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+      min-height: 34rem;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.8rem, 6.4vw, 5.6rem);
+      max-width: 10ch;
+      color: var(--teal-deep);
+      margin-bottom: 1rem;
+    }
+    .hero-copy p {
+      max-width: 35rem;
+      font-size: 1.14rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.6rem;
+    }
+    .hero-copy .hero-note {
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding: 1rem 1.1rem;
+      border-left: 3px solid var(--rust);
+      background: rgba(255, 255, 255, 0.4);
+      max-width: 32rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.3rem;
+    }
+    .atlas-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.95rem 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.84rem;
+    }
+    .atlas-btn.primary {
+      background: var(--teal-deep);
+      color: white;
+      box-shadow: 0 16px 30px rgba(48, 82, 77, 0.22);
+    }
+    .atlas-btn.secondary {
+      background: rgba(255, 255, 255, 0.5);
+      border-color: rgba(48, 82, 77, 0.2);
+      color: var(--ink);
+    }
+    .hero-map {
+      position: relative;
+      min-height: 31rem;
+      padding: 1.2rem;
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(80, 118, 110, 0.18), rgba(255, 255, 255, 0.2)),
+        rgba(202, 185, 150, 0.4);
+      border: 1px solid rgba(48, 82, 77, 0.18);
+      overflow: hidden;
+    }
+    .hero-map::before {
+      content: "";
+      position: absolute;
+      inset: 1rem;
+      border: 1px dashed rgba(48, 82, 77, 0.26);
+      border-radius: 22px;
+    }
+    .hero-map::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(184, 99, 60, 0.28), transparent 14%),
+        radial-gradient(circle at 80% 68%, rgba(80, 118, 110, 0.22), transparent 18%),
+        linear-gradient(90deg, rgba(48, 82, 77, 0.08) 0 1px, transparent 1px),
+        linear-gradient(rgba(48, 82, 77, 0.08) 0 1px, transparent 1px);
+      background-size: auto, auto, 54px 54px, 54px 54px;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+    .compass {
+      position: absolute;
+      top: 1.8rem;
+      right: 1.8rem;
+      width: 8.5rem;
+      height: 8.5rem;
+      border-radius: 50%;
+      border: 1px solid rgba(48, 82, 77, 0.22);
+      background: rgba(255, 255, 255, 0.42);
+      display: grid;
+      place-items: center;
+    }
+    .compass span {
+      position: absolute;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+    }
+    .compass .n { top: 0.85rem; }
+    .compass .s { bottom: 0.85rem; }
+    .compass .e { right: 0.85rem; }
+    .compass .w { left: 0.85rem; }
+    .compass-needle {
+      width: 0.9rem;
+      height: 4.6rem;
+      background: linear-gradient(180deg, var(--rust), var(--teal-deep));
+      clip-path: polygon(50% 0, 100% 44%, 61% 100%, 50% 90%, 39% 100%, 0 44%);
+    }
+    .route-path {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .route-path svg {
+      width: 100%;
+      height: 100%;
+    }
+    .path-stop {
+      fill: var(--paper);
+      stroke: var(--rust);
+      stroke-width: 3;
+    }
+    .map-card {
+      position: absolute;
+      background: rgba(255, 252, 246, 0.86);
+      border: 1px solid rgba(48, 82, 77, 0.16);
+      border-radius: 20px;
+      padding: 0.9rem 1rem;
+      max-width: 13rem;
+      box-shadow: 0 14px 30px rgba(35, 52, 58, 0.08);
+    }
+    .map-card small {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--rust);
+      margin-bottom: 0.3rem;
+    }
+    .map-card strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 0.2rem;
+    }
+    .map-card p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .map-card.one { left: 1.4rem; bottom: 2rem; }
+    .map-card.two { right: 2.1rem; bottom: 4.2rem; }
+
+    .live-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .state-panel {
+      border-radius: 26px;
+      border: 1px solid rgba(48, 82, 77, 0.14);
+      background: rgba(255, 255, 255, 0.46);
+      padding: 1.2rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .state-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.2rem;
+    }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(48, 82, 77, 0.16);
+      color: var(--ink-soft);
+      padding: 0.68rem 0.95rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .pill-btn.active {
+      background: var(--teal-deep);
+      color: white;
+      border-color: var(--teal-deep);
+    }
+    [data-live-state] { display: none; }
+    [data-live-state].active { display: block; }
+    .live-state-box {
+      display: grid;
+      gap: 1rem;
+      padding: 1.2rem;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+      border: 1px solid rgba(48, 82, 77, 0.12);
+    }
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .status-line.live { color: #ab3f28; }
+    .status-line.soon { color: #8a6724; }
+    .status-line.next { color: var(--teal-deep); }
+    .status-line .status-dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .live-state-box h3 {
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      color: var(--teal-deep);
+    }
+    .live-state-box p {
+      color: var(--ink-soft);
+      font-size: 1rem;
+      max-width: 42rem;
+    }
+    .join-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .backup-link {
+      font-weight: 700;
+      color: var(--rust-deep);
+      text-decoration: underline;
+      text-underline-offset: 0.2rem;
+    }
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      max-width: 34rem;
+    }
+    .countdown-card {
+      padding: 0.9rem 0.7rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      border: 1px solid rgba(48, 82, 77, 0.12);
+    }
+    .countdown-card strong {
+      display: block;
+      font-size: 1.75rem;
+      color: var(--teal-deep);
+      font-family: "Marcellus", serif;
+    }
+    .countdown-card span {
+      display: block;
+      margin-top: 0.1rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+      font-weight: 800;
+    }
+    .reminder-form,
+    .mini-form {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .reminder-form input,
+    .newsletter-form input,
+    .newsletter-form button,
+    .mini-form input,
+    .mini-form button,
+    .contact-grid input {
+      min-height: 3rem;
+    }
+    .reminder-form input,
+    .newsletter-form input,
+    .mini-form input,
+    .contact-grid input {
+      flex: 1 1 12rem;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(48, 82, 77, 0.18);
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--ink);
+      outline: none;
+    }
+    .reminder-form input:focus,
+    .newsletter-form input:focus,
+    .mini-form input:focus,
+    .contact-grid input:focus,
+    .recording-toolbar select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(80, 118, 110, 0.12);
+    }
+    .reminder-form button,
+    .newsletter-form button,
+    .mini-form button,
+    .contact-grid button {
+      border: 0;
+      padding: 0.82rem 1.15rem;
+      border-radius: 999px;
+      background: var(--rust);
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .waypoint-aside {
+      display: grid;
+      gap: 1rem;
+    }
+    .aside-card {
+      padding: 1.2rem;
+      border-radius: 24px;
+      border: 1px solid rgba(48, 82, 77, 0.14);
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .aside-card h4 {
+      font-size: 1.15rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.45rem;
+    }
+    .aside-card p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+    .aside-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .aside-card li {
+      padding-left: 1rem;
+      position: relative;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .aside-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 999px;
+      background: var(--rust);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--teal-deep);
+      margin-bottom: 0.3rem;
+    }
+    .section-head p {
+      color: var(--ink-soft);
+      max-width: 40rem;
+      font-size: 1rem;
+    }
+    .tag-row,
+    .sort-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .tag-chip,
+    .sort-chip {
+      padding: 0.65rem 0.95rem;
+      border: 1px solid rgba(48, 82, 77, 0.14);
+      background: rgba(255, 255, 255, 0.46);
+      color: var(--ink-soft);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .tag-chip.active,
+    .sort-chip.active {
+      background: var(--rust);
+      color: white;
+      border-color: var(--rust);
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .note-card {
+      display: grid;
+      gap: 0.85rem;
+      padding: 1rem;
+      border-radius: 24px;
+      border: 1px solid rgba(48, 82, 77, 0.12);
+      background: rgba(255, 255, 255, 0.44);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .note-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 28px rgba(35, 52, 58, 0.1);
+    }
+    .note-thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.28), transparent 24%),
+        linear-gradient(145deg, rgba(80, 118, 110, 0.72), rgba(184, 99, 60, 0.72));
+      position: relative;
+      overflow: hidden;
+    }
+    .note-thumb::before,
+    .note-thumb::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      inset: 1rem;
+      border-radius: 999px 20px 999px 20px;
+    }
+    .note-thumb::after {
+      inset: 2rem 1.8rem 1.2rem 2.2rem;
+      border-radius: 28px;
+      opacity: 0.6;
+    }
+    .note-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    .note-card h3 {
+      font-size: 1.28rem;
+      color: var(--teal-deep);
+    }
+    .note-card p {
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .note-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .note-tags span {
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(80, 118, 110, 0.12);
+      color: var(--teal-deep);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .load-wrap {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: center;
+    }
+    .note-card.is-hidden { display: none; }
+
+    .recording-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+    .recording-toolbar select {
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(48, 82, 77, 0.18);
+      background: rgba(255, 255, 255, 0.62);
+      color: var(--ink);
+      min-width: 12rem;
+      outline: none;
+    }
+    .recordings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .recording-card {
+      padding: 1rem;
+      border-radius: 24px;
+      border: 1px solid rgba(48, 82, 77, 0.12);
+      background: rgba(255, 255, 255, 0.44);
+      display: grid;
+      gap: 0.9rem;
+    }
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg, rgba(35, 52, 58, 0.92), rgba(80, 118, 110, 0.88));
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      inset: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+    }
+    .video-play {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .video-play::before {
+      content: "";
+      margin-left: 0.2rem;
+      border-top: 0.8rem solid transparent;
+      border-bottom: 0.8rem solid transparent;
+      border-left: 1.15rem solid white;
+    }
+    .recording-card h3 {
+      font-size: 1.2rem;
+      color: var(--teal-deep);
+    }
+    .recording-card p {
+      color: var(--ink-soft);
+    }
+    .recording-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .podcast-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+    .player-shell {
+      padding: 1.3rem;
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(48, 82, 77, 0.96), rgba(35, 52, 58, 0.96));
+      color: #f8f1e3;
+      display: grid;
+      gap: 1rem;
+    }
+    .player-top small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 800;
+      color: rgba(248, 241, 227, 0.62);
+      margin-bottom: 0.35rem;
+    }
+    .player-top h3 {
+      font-size: 1.75rem;
+      color: white;
+      margin-bottom: 0.45rem;
+    }
+    .player-top p {
+      color: rgba(248, 241, 227, 0.72);
+      font-size: 1rem;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .play-toggle {
+      width: 3.5rem;
+      height: 3.5rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--rust);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .play-toggle::before {
+      content: "";
+      margin-left: 0.15rem;
+      border-top: 0.6rem solid transparent;
+      border-bottom: 0.6rem solid transparent;
+      border-left: 0.95rem solid white;
+    }
+    .play-toggle.is-playing::before {
+      width: 0.85rem;
+      height: 1rem;
+      border: 0;
+      margin-left: 0;
+      background:
+        linear-gradient(90deg, white 0 38%, transparent 38% 62%, white 62% 100%);
+    }
+    .progress-wrap {
+      flex: 1;
+    }
+    .progress-track {
+      height: 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 0.45rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 34%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f0c382, var(--rust));
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(248, 241, 227, 0.62);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+    .listen-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .listen-badges a {
+      padding: 0.65rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .podcast-copy {
+      padding: 1rem;
+      display: grid;
+      align-content: center;
+      gap: 1rem;
+    }
+    .podcast-copy h2 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      color: var(--teal-deep);
+    }
+    .podcast-copy p {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 37rem;
+    }
+    .rss-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 800;
+      color: var(--rust-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.8rem;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    .portrait-card {
+      padding: 1rem;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.44);
+      border: 1px solid rgba(48, 82, 77, 0.12);
+      display: grid;
+      gap: 0.8rem;
+    }
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(80, 118, 110, 0.82), rgba(184, 99, 60, 0.82));
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .portrait-frame::before {
+      content: "";
+      width: 46%;
+      height: 46%;
+      border-radius: 999px 999px 38% 38%;
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-12%);
+      box-shadow: 0 6.1rem 0 1.4rem rgba(255, 255, 255, 0.24);
+    }
+    .portrait-caption {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .about-copy {
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .about-copy h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--teal-deep);
+    }
+    .about-copy p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      max-width: 40rem;
+    }
+    .about-quote {
+      padding: 1rem 1.15rem;
+      border-left: 3px solid var(--rust);
+      background: rgba(255, 255, 255, 0.46);
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .subscribe-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
+    .subscribe-copy h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--teal-deep);
+      margin-bottom: 0.5rem;
+    }
+    .subscribe-copy p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      max-width: 36rem;
+      margin-bottom: 1rem;
+    }
+    .newsletter-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .social-links a {
+      padding: 0.65rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(48, 82, 77, 0.14);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+    }
+    .contact-grid {
+      display: grid;
+      gap: 0.7rem;
+      padding: 1.15rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(48, 82, 77, 0.12);
+    }
+    .contact-grid h3 {
+      font-size: 1.28rem;
+      color: var(--teal-deep);
+    }
+    .contact-grid p {
+      color: var(--ink-soft);
+    }
+
+    footer.checkpoint {
+      padding-bottom: 1.6rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .footer-brand .site-name {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--teal-deep);
+      margin-bottom: 0.35rem;
+    }
+    .footer-brand p,
+    .footer-nav-list a,
+    .footer-bottom {
+      color: var(--ink-soft);
+    }
+    .footer-nav-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.8rem;
+    }
+    .footer-nav-list a {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(48, 82, 77, 0.14);
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 1120px) {
+      .atlas-shell {
+        grid-template-columns: 1fr;
+      }
+      .route-rail {
+        display: none;
+      }
+      .mobile-header { display: block; }
+      .hero-grid,
+      .live-layout,
+      .podcast-layout,
+      .about-layout,
+      .subscribe-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .newsletter-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .notes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .recordings-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-map {
+        min-height: 26rem;
+      }
+      .countdown-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .atlas-shell {
+        padding: 1rem;
+      }
+      .checkpoint {
+        padding: 1.4rem;
+        border-radius: 24px;
+      }
+      .hero-copy h1,
+      .section-head h2,
+      .podcast-copy h2,
+      .about-copy h2,
+      .subscribe-copy h2 {
+        max-width: none;
+      }
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-map {
+        min-height: 22rem;
+      }
+      .compass {
+        width: 6.4rem;
+        height: 6.4rem;
+      }
+      .map-card {
+        max-width: 10rem;
+        padding: 0.8rem;
+      }
+      .recording-toolbar {
+        align-items: stretch;
+      }
+      .recording-toolbar select {
+        width: 100%;
+      }
+      .newsletter-form,
+      .reminder-form,
+      .mini-form {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .countdown-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cta-row,
+      .join-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .atlas-btn,
+      .rail-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <div class="mobile-brand">
+        <a href="#home" class="site-name">The Word Restored</a>
+        <p>Scripture as a shared journey</p>
+      </div>
+      <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Route Map</button>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav">
+      <nav aria-label="Mobile">
+        <a href="#home">Home</a>
+        <a href="#study-notes">Study Notes</a>
+        <a href="#recordings">Recordings</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#about">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="atlas-shell">
+    <aside class="route-rail" aria-label="Primary">
+      <div class="rail-head">
+        <span class="eyebrow">Field Guide</span>
+        <a href="#home" class="site-name">The Word Restored</a>
+        <p>A fresh look at scripture for people who want room to wonder, ask, and walk slowly.</p>
+      </div>
+
+      <nav class="rail-nav" aria-label="Section links">
+        <a href="#home">Home</a>
+        <a href="#study-notes">Study Notes</a>
+        <a href="#recordings">Recordings</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#about">About</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+
+      <section class="emergency-card" aria-labelledby="quick-join-title">
+        <small><span class="live-pin" aria-hidden="true"></span>Quick session access</small>
+        <h2 id="quick-join-title">Find the room fast if the study is already underway.</h2>
+        <p>Zoom leads. Jitsi stays visible as the backup path the whole time.</p>
+        <div class="rail-actions">
+          <a class="rail-btn primary" href="#">Join on Zoom</a>
+          <a class="rail-btn secondary" href="#">Join on Jitsi Backup</a>
+        </div>
+      </section>
+
+      <div class="rail-meta">
+        <span class="eyebrow">This route</span>
+        <ul class="route-stops">
+          <li><strong>Tonight</strong> Sunday, April 20 at 7:00 PM CT</li>
+          <li><strong>Lens</strong> Ancient text, fresh questions, practical living</li>
+          <li><strong>Fallback</strong> Backup link is always visible in the live widget</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main-route">
+      <section class="checkpoint" id="home" data-stop="Stop 01">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="section-kicker">Pilgrim Atlas</div>
+            <h1>Trace old stories until they start feeling close again.</h1>
+            <p>The Word Restored approaches scripture like a route we travel together: honest questions, practical insight, and a warm guide when the road gets dense.</p>
+            <div class="cta-row">
+              <a class="atlas-btn primary" href="#live">Join Live Session</a>
+              <a class="atlas-btn secondary" href="#recordings">Watch Past Sessions</a>
+            </div>
+            <p class="hero-note">A new perspective on ancient text, framed with open hands rather than insider language.</p>
+          </div>
+
+          <div class="hero-map" aria-hidden="true">
+            <div class="compass">
+              <span class="n">N</span>
+              <span class="e">E</span>
+              <span class="s">S</span>
+              <span class="w">W</span>
+              <div class="compass-needle"></div>
+            </div>
+
+            <div class="route-path">
+              <svg viewBox="0 0 600 520" role="presentation">
+                <path d="M78 398C123 335 156 342 198 305C241 267 248 198 313 192C377 187 380 256 438 251C490 246 517 180 546 130" fill="none" stroke="#b8633c" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15"/>
+                <circle class="path-stop" cx="78" cy="398" r="12"/>
+                <circle class="path-stop" cx="198" cy="305" r="12"/>
+                <circle class="path-stop" cx="313" cy="192" r="12"/>
+                <circle class="path-stop" cx="438" cy="251" r="12"/>
+                <circle class="path-stop" cx="546" cy="130" r="12"/>
+              </svg>
+            </div>
+
+            <div class="map-card one">
+              <small>Checkpoint</small>
+              <strong>Live discussion</strong>
+              <p>Zoom first, Jitsi backup, both easy to spot.</p>
+            </div>
+
+            <div class="map-card two">
+              <small>Waypoint</small>
+              <strong>Study notes archive</strong>
+              <p>Find themes like restoration, family, and prophecy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkpoint" id="live" data-stop="Stop 02">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Live Session Widget</div>
+            <h2>Built like a route marker, not a scavenger hunt.</h2>
+            <p>When someone arrives late or Zoom glitches, the next step should feel obvious in a single glance.</p>
+          </div>
+        </div>
+
+        <div class="live-layout">
+          <div class="state-panel">
+            <div class="state-toggle" aria-label="Session states">
+              <button class="pill-btn active" type="button" data-state-target="live-now">Live Now</button>
+              <button class="pill-btn" type="button" data-state-target="starting-soon">Starting Soon</button>
+              <button class="pill-btn" type="button" data-state-target="next-session">Next Session</button>
+            </div>
+
+            <div class="live-state-box active" data-live-state="live-now">
+              <div class="status-line live"><span class="status-dot"></span>Live now</div>
+              <h3>Join the study while it is happening.</h3>
+              <p>The live room is open right now. If Zoom gives you trouble, jump to Jitsi immediately without searching anywhere else.</p>
+              <div class="join-actions">
+                <a class="atlas-btn primary" href="#">Join on Zoom</a>
+                <a class="backup-link" href="#">Zoom not working? Join on Jitsi</a>
+              </div>
+            </div>
+
+            <div class="live-state-box" data-live-state="starting-soon">
+              <div class="status-line soon"><span class="status-dot"></span>Starting soon</div>
+              <h3>The room opens in just a few minutes.</h3>
+              <p>Settle in now and keep both links handy before the study begins.</p>
+              <div class="countdown-row" aria-live="polite">
+                <div class="countdown-card"><strong data-unit="days">00</strong><span>Days</span></div>
+                <div class="countdown-card"><strong data-unit="hours">00</strong><span>Hours</span></div>
+                <div class="countdown-card"><strong data-unit="minutes">00</strong><span>Minutes</span></div>
+                <div class="countdown-card"><strong data-unit="seconds">00</strong><span>Seconds</span></div>
+              </div>
+              <div class="join-actions">
+                <a class="atlas-btn primary" href="#">Join on Zoom</a>
+                <a class="backup-link" href="#">Zoom not working? Join on Jitsi</a>
+                <a class="atlas-btn secondary" href="#">Add to Calendar</a>
+              </div>
+            </div>
+
+            <div class="live-state-box" data-live-state="next-session">
+              <div class="status-line next"><span class="status-dot"></span>Next session</div>
+              <h3>Sunday, April 27 at 7:00 PM CT</h3>
+              <p>We will continue with practical questions around creation, family, and the shape of restoration in everyday life.</p>
+              <form class="reminder-form">
+                <input type="email" placeholder="Enter your email for a reminder" aria-label="Email for reminder">
+                <button type="button">Get Reminded</button>
+              </form>
+              <a class="backup-link" href="#recordings">Or watch past recordings while you wait</a>
+            </div>
+          </div>
+
+          <aside class="waypoint-aside">
+            <div class="aside-card">
+              <h4>Next route marker</h4>
+              <p>April 20, 2026 at 7:00 PM CT. Hosted on Zoom, mirrored on Jitsi in case the room needs to pivot.</p>
+              <ul>
+                <li>Friendly pacing for seekers and long-time readers alike</li>
+                <li>Scripture explored with fresh eyes and plain language</li>
+                <li>Past sessions stay archived for catch-up listening</li>
+              </ul>
+            </div>
+            <div class="aside-card">
+              <h4>Quick notes</h4>
+              <p>This concept treats the whole site like a guided route, so the live-study action is always framed as the current waypoint.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="checkpoint" id="study-notes" data-stop="Stop 03">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Study Notes Feed</div>
+            <h2>Field notes from the journey.</h2>
+            <p>Filter by theme to see how the series moves between practical living, prophecy, love, and restoration.</p>
+          </div>
+          <div class="tag-row" aria-label="Topic filters">
+            <button class="tag-chip active" type="button" data-tag="all">All Topics</button>
+            <button class="tag-chip" type="button" data-tag="love">Love</button>
+            <button class="tag-chip" type="button" data-tag="restoration">Restoration</button>
+            <button class="tag-chip" type="button" data-tag="family">Family</button>
+            <button class="tag-chip" type="button" data-tag="prophecy">Prophecy</button>
+            <button class="tag-chip" type="button" data-tag="creation">Creation</button>
+            <button class="tag-chip" type="button" data-tag="practical-living">Practical Living</button>
+          </div>
+        </div>
+
+        <div class="notes-grid">
+          <article class="note-card" data-tags="restoration practical-living">
+            <div class="note-thumb" role="img" aria-label="Abstract cover art for a study note about restoring broken places"></div>
+            <div class="note-meta"><span>April 15, 2026</span><span>Study Note</span></div>
+            <h3>What gets restored first: the structure or the heart?</h3>
+            <p>A practical reading on how scripture imagines repair, not as image management, but as life becoming habitable again.</p>
+            <div class="note-tags"><span>Restoration</span><span>Practical Living</span></div>
+          </article>
+
+          <article class="note-card" data-tags="family love">
+            <div class="note-thumb" role="img" aria-label="Abstract cover art for a study note about love and family"></div>
+            <div class="note-meta"><span>April 10, 2026</span><span>Study Note</span></div>
+            <h3>Love that matures instead of merely flashes.</h3>
+            <p>Looking at biblical love as covenant, patience, and a way of staying open when real family life gets complicated.</p>
+            <div class="note-tags"><span>Love</span><span>Family</span></div>
+          </article>
+
+          <article class="note-card" data-tags="creation prophecy">
+            <div class="note-thumb" role="img" aria-label="Abstract cover art for a study note about creation and prophecy"></div>
+            <div class="note-meta"><span>April 3, 2026</span><span>Study Note</span></div>
+            <h3>Creation stories as a map for human purpose.</h3>
+            <p>Fresh questions around beginnings, vocation, and why prophetic hope often sounds like a return to first intentions.</p>
+            <div class="note-tags"><span>Creation</span><span>Prophecy</span></div>
+          </article>
+
+          <article class="note-card" data-tags="practical-living restoration" data-extra-note="true">
+            <div class="note-thumb" role="img" aria-label="Abstract cover art for a study note about healing daily routines"></div>
+            <div class="note-meta"><span>March 29, 2026</span><span>Study Note</span></div>
+            <h3>How ordinary habits make room for spiritual clarity.</h3>
+            <p>A warm, non-performative look at prayer rhythms, friendships, and the hidden scaffolding of daily faith.</p>
+            <div class="note-tags"><span>Practical Living</span><span>Restoration</span></div>
+          </article>
+
+          <article class="note-card is-hidden" data-tags="prophecy family" data-load-more="true">
+            <div class="note-thumb" role="img" aria-label="Abstract cover art for a study note about prophetic hope and families"></div>
+            <div class="note-meta"><span>March 21, 2026</span><span>Study Note</span></div>
+            <h3>Prophetic hope when the people closest to you are weary.</h3>
+            <p>Reading difficult passages with pastoral honesty, and asking what faithful hope sounds like at the family table.</p>
+            <div class="note-tags"><span>Prophecy</span><span>Family</span></div>
+          </article>
+        </div>
+
+        <div class="load-wrap">
+          <button class="atlas-btn secondary" id="load-more-notes" type="button">Load More Notes</button>
+        </div>
+      </section>
+
+      <section class="checkpoint" id="recordings" data-stop="Stop 04">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Past Recordings</div>
+            <h2>Archive the path so no one loses the trail.</h2>
+            <p>Filter by topic or change the sort order to browse the session archive.</p>
+          </div>
+        </div>
+
+        <div class="recording-toolbar">
+          <div class="sort-row" aria-label="Recording topic filters">
+            <button class="sort-chip active" type="button" data-recording-tag="all">All Topics</button>
+            <button class="sort-chip" type="button" data-recording-tag="restoration">Restoration</button>
+            <button class="sort-chip" type="button" data-recording-tag="love">Love</button>
+            <button class="sort-chip" type="button" data-recording-tag="creation">Creation</button>
+            <button class="sort-chip" type="button" data-recording-tag="prophecy">Prophecy</button>
+          </div>
+          <label>
+            <span class="visually-hidden">Sort recordings</span>
+            <select id="recording-sort">
+              <option value="newest">Sort: Newest first</option>
+              <option value="oldest">Sort: Oldest first</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="recordings-grid" id="recordings-grid">
+          <article class="recording-card" data-topic="restoration" data-date="2026-04-12">
+            <div class="video-frame" role="img" aria-label="Video placeholder for session on repair and renewal">
+              <span class="video-play" aria-hidden="true"></span>
+            </div>
+            <div class="recording-meta"><span>April 12, 2026</span><span>Restoration</span></div>
+            <h3>Repair after rupture</h3>
+            <p>How scripture imagines healing after things break, with practical attention to trust, memory, and rebuilding.</p>
+          </article>
+
+          <article class="recording-card" data-topic="creation" data-date="2026-04-05">
+            <div class="video-frame" role="img" aria-label="Video placeholder for session on creation and purpose">
+              <span class="video-play" aria-hidden="true"></span>
+            </div>
+            <div class="recording-meta"><span>April 5, 2026</span><span>Creation</span></div>
+            <h3>Beginning with intention</h3>
+            <p>A session about creation language, human purpose, and why beginnings matter when trying to read the whole story well.</p>
+          </article>
+
+          <article class="recording-card" data-topic="love" data-date="2026-03-29">
+            <div class="video-frame" role="img" aria-label="Video placeholder for session on covenant love">
+              <span class="video-play" aria-hidden="true"></span>
+            </div>
+            <div class="recording-meta"><span>March 29, 2026</span><span>Love</span></div>
+            <h3>Covenant beyond sentiment</h3>
+            <p>Looking at love as durable, disciplined, and tender enough to reshape how we live together.</p>
+          </article>
+
+          <article class="recording-card" data-topic="prophecy" data-date="2026-03-22">
+            <div class="video-frame" role="img" aria-label="Video placeholder for session on reading prophetic texts">
+              <span class="video-play" aria-hidden="true"></span>
+            </div>
+            <div class="recording-meta"><span>March 22, 2026</span><span>Prophecy</span></div>
+            <h3>Prophecy without panic</h3>
+            <p>An approachable reading of difficult passages, asking how hope and discernment stay grounded in everyday life.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="checkpoint" id="podcast" data-stop="Stop 05">
+        <div class="podcast-layout">
+          <div class="player-shell">
+            <div class="player-top">
+              <small>Latest Episode</small>
+              <h3>The road back to wonder</h3>
+              <p>A conversation on how familiar passages recover their surprise when we stop assuming we already know what they mean.</p>
+            </div>
+            <div class="player-controls">
+              <button class="play-toggle" type="button" aria-label="Play podcast preview"></button>
+              <div class="progress-wrap">
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill"></div>
+                </div>
+                <div class="progress-meta"><span>08:42 elapsed</span><span>24:10 total</span></div>
+              </div>
+            </div>
+            <div class="listen-badges">
+              <a href="#">Spotify</a>
+              <a href="#">Apple Podcasts</a>
+              <a href="#">RSS Feed</a>
+            </div>
+          </div>
+
+          <div class="podcast-copy">
+            <div class="section-kicker">Podcast</div>
+            <h2>The audio version feels like company on the road.</h2>
+            <p>The podcast lifts the same practical, welcoming voice into a format people can keep with them through commutes, chores, and late-night walks.</p>
+            <a class="rss-inline" href="#">Subscribe via RSS</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkpoint" id="about" data-stop="Stop 06">
+        <div class="about-layout">
+          <div class="portrait-card">
+            <div class="portrait-frame" role="img" aria-label="Placeholder portrait for the study host"></div>
+            <p class="portrait-caption">Host portrait placeholder. Swap in a real photo when one is ready.</p>
+          </div>
+          <div class="about-copy">
+            <div class="section-kicker">About</div>
+            <h2>A guide for readers who want depth without gatekeeping.</h2>
+            <p>The Word Restored is for Christians, seekers, and curious readers who want to approach the Bible with fresh eyes. The tone stays conversational, thoughtful, and practical rather than coded in insider language.</p>
+            <p>We draw from a wide range of theological traditions and keep asking old questions in new ways: What is scripture restoring in us? How do these stories reshape family, love, calling, and ordinary life?</p>
+            <div class="about-quote">"We approach the Bible with fresh eyes - drawing from a wide range of theological traditions to ask old questions in new ways."</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="checkpoint" id="subscribe" data-stop="Stop 07">
+        <div class="subscribe-layout">
+          <div class="subscribe-copy">
+            <div class="section-kicker">Stay Connected</div>
+            <h2>Keep a place at the table for the next conversation.</h2>
+            <p>Receive a gentle note when a new session, recording, or podcast episode is ready. No pressure, no jargon, just a warm invitation back in.</p>
+            <form class="newsletter-form">
+              <input type="text" placeholder="Your name" aria-label="Your name">
+              <input type="email" placeholder="Your email" aria-label="Your email">
+              <button type="button">Send Me the Next Note</button>
+            </form>
+            <a class="rss-inline" href="#">Subscribe via RSS</a>
+            <div class="social-links" aria-label="Social links">
+              <a href="#">YouTube</a>
+              <a href="#">Instagram</a>
+              <a href="#">Facebook</a>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <h3>Why this section feels different</h3>
+            <p>The ask is framed like an invitation to return, not a marketing funnel. The travel motif continues, but the tone stays pastoral and human.</p>
+            <input type="email" placeholder="Quick email capture" aria-label="Quick email capture">
+            <button type="button">Get the Route Updates</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="checkpoint" data-stop="Stop 08">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="site-name" href="#home">The Word Restored</a>
+            <p>A fresh look at scripture for everyone, from first-time visitors to longtime listeners.</p>
+          </div>
+          <nav class="footer-nav-list" aria-label="Footer">
+            <a href="#home">Home</a>
+            <a href="#study-notes">Study Notes</a>
+            <a href="#recordings">Recordings</a>
+            <a href="#podcast">Podcast</a>
+            <a href="#about">About</a>
+            <a href="#subscribe">Subscribe</a>
+          </nav>
+          <div>
+            <form class="mini-form">
+              <input type="email" placeholder="Email for updates" aria-label="Email for updates">
+              <button type="button">Join</button>
+            </form>
+            <div class="social-links" aria-label="Footer social links">
+              <a href="#">RSS Feed</a>
+              <a href="#">YouTube</a>
+              <a href="#">Instagram</a>
+              <a href="#">Facebook</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Copyright 2026 The Word Restored. All rights reserved.</span>
+          <span>Zoom and Jitsi links are demo placeholders for review.</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const mobileToggle = document.querySelector(".mobile-nav-toggle");
+    const mobilePanel = document.querySelector(".mobile-nav-panel");
+
+    if (mobileToggle && mobilePanel) {
+      mobileToggle.addEventListener("click", () => {
+        const open = mobilePanel.classList.toggle("open");
+        mobileToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    const liveButtons = document.querySelectorAll("[data-state-target]");
+    const liveStates = document.querySelectorAll("[data-live-state]");
+
+    liveButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.stateTarget;
+        liveButtons.forEach((item) => item.classList.toggle("active", item === button));
+        liveStates.forEach((panel) => panel.classList.toggle("active", panel.dataset.liveState === target));
+      });
+    });
+
+    const countdownTarget = new Date("2026-04-20T19:00:00-05:00").getTime();
+    const countdownUnits = {
+      days: document.querySelector('[data-unit="days"]'),
+      hours: document.querySelector('[data-unit="hours"]'),
+      minutes: document.querySelector('[data-unit="minutes"]'),
+      seconds: document.querySelector('[data-unit="seconds"]')
+    };
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(countdownTarget - now, 0);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      countdownUnits.days.textContent = String(days).padStart(2, "0");
+      countdownUnits.hours.textContent = String(hours).padStart(2, "0");
+      countdownUnits.minutes.textContent = String(minutes).padStart(2, "0");
+      countdownUnits.seconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const tagButtons = document.querySelectorAll("[data-tag]");
+    const noteCards = document.querySelectorAll(".note-card");
+    const loadMoreButton = document.getElementById("load-more-notes");
+    let atlasNotesExpanded = false;
+
+    function renderAtlasNotes() {
+      const activeTag = document.querySelector("[data-tag].active").dataset.tag;
+      let hasExtraMatch = false;
+
+      noteCards.forEach((card) => {
+        const matches = activeTag === "all" || card.dataset.tags.includes(activeTag);
+        const isExtra = card.hasAttribute("data-load-more");
+        const hidden = !matches || (isExtra && !atlasNotesExpanded);
+        card.classList.toggle("is-hidden", hidden);
+        if (matches && isExtra) {
+          hasExtraMatch = true;
+        }
+      });
+
+      loadMoreButton.hidden = !hasExtraMatch;
+      loadMoreButton.textContent = atlasNotesExpanded ? "Show Fewer Notes" : "Load More Notes";
+    }
+
+    tagButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        tagButtons.forEach((item) => item.classList.toggle("active", item === button));
+        renderAtlasNotes();
+      });
+    });
+
+    loadMoreButton.addEventListener("click", () => {
+      atlasNotesExpanded = !atlasNotesExpanded;
+      renderAtlasNotes();
+    });
+
+    renderAtlasNotes();
+
+    const recordingGrid = document.getElementById("recordings-grid");
+    const recordingCards = Array.from(recordingGrid.children);
+    const recordingSort = document.getElementById("recording-sort");
+    const recordingFilters = document.querySelectorAll("[data-recording-tag]");
+
+    function renderRecordings() {
+      const activeFilter = document.querySelector("[data-recording-tag].active").dataset.recordingTag;
+      const sortValue = recordingSort.value;
+      const filtered = recordingCards
+        .filter((card) => activeFilter === "all" || card.dataset.topic === activeFilter)
+        .sort((a, b) => {
+          const first = new Date(a.dataset.date).getTime();
+          const second = new Date(b.dataset.date).getTime();
+          return sortValue === "newest" ? second - first : first - second;
+        });
+
+      filtered.forEach((card) => recordingGrid.appendChild(card));
+      recordingCards.forEach((card) => {
+        card.hidden = !filtered.includes(card);
+      });
+    }
+
+    recordingFilters.forEach((button) => {
+      button.addEventListener("click", () => {
+        recordingFilters.forEach((item) => item.classList.toggle("active", item === button));
+        renderRecordings();
+      });
+    });
+
+    recordingSort.addEventListener("change", renderRecordings);
+    renderRecordings();
+
+    const playToggle = document.querySelector(".play-toggle");
+    if (playToggle) {
+      playToggle.addEventListener("click", () => {
+        playToggle.classList.toggle("is-playing");
+        const playing = playToggle.classList.contains("is-playing");
+        playToggle.setAttribute("aria-label", playing ? "Pause podcast preview" : "Play podcast preview");
+      });
+    }
+  </script>
+</body>
+</html>

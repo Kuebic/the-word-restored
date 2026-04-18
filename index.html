@@ -6,10 +6,10 @@
   <title>The Word Restored — Design Review</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Inter',system-ui,sans-serif;background:#0F0F0F;color:#E5E5E5;min-height:100vh;padding:3rem 1.5rem}
+    body{font-family:'Sora',sans-serif;background:#0F0F0F;color:#E5E5E5;min-height:100vh;padding:3rem 1.5rem}
     .page-header{text-align:center;margin-bottom:3rem}
     .badge{display:inline-block;background:#1A1A1A;color:#888;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .75rem;border:1px solid #2A2A2A;border-radius:4px;margin-bottom:1.25rem}
     .page-header h1{font-size:1.75rem;font-weight:700;color:#fff;margin-bottom:.5rem}
@@ -26,6 +26,8 @@
     .preview-5{background:linear-gradient(145deg,#2D5016 0%,#5A8B38 50%,#C45E3E 100%)}
     .preview-6{background:linear-gradient(145deg,#111111 0%,#555555 55%,#C41E3A 100%)}
     .preview-7{background:linear-gradient(145deg,#0D0D0D 0%,#1A1A1A 45%,#D4AF37 100%)}
+    .preview-8{background:linear-gradient(145deg,#E5D4B0 0%,#50766E 55%,#B8633C 100%)}
+    .preview-9{background:linear-gradient(145deg,#0D1110 0%,#202927 55%,#FF7A00 100%)}
     .design-preview-label{position:absolute;top:.75rem;left:.75rem;background:rgba(0,0,0,.5);color:#fff;font-size:.65rem;font-weight:700;letter-spacing:.1em;padding:.2rem .6rem;border-radius:3px;text-transform:uppercase;backdrop-filter:blur(4px)}
     .design-info{padding:1.25rem;flex:1;display:flex;flex-direction:column}
     .design-num{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#555;margin-bottom:.3rem}
@@ -35,7 +37,7 @@
     .design-desc{font-size:.82rem;color:#777;line-height:1.65;margin-bottom:1rem;flex:1}
     .design-fonts{font-size:.72rem;color:#555;margin-bottom:1rem}
     .design-fonts span{color:#888;font-style:italic}
-    .open-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.65rem;background:#252525;color:#ccc;border:1px solid #333;border-radius:5px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .15s;cursor:pointer}
+    .open-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.65rem;background:#252525;color:#ccc;border:1px solid #333;border-radius:5px;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .15s;cursor:pointer}
     .open-btn:hover{background:#0057FF;color:#fff;border-color:#0057FF}
     .footer-note{text-align:center;margin-top:3rem;font-size:.78rem;color:#444}
     .footer-note a{color:#666;text-decoration:underline}
@@ -47,7 +49,7 @@
 <div class="page-header">
   <div class="badge">Design Review</div>
   <h1>The Word Restored</h1>
-  <p>Seven homepage concepts — five reskins and two structurally distinct designs (06 &amp; 07). Click any card to open it in full.</p>
+  <p>Nine homepage concepts - the original five plus four structurally distinct additions. Click any card to open it in full.</p>
 </div>
 
 <div class="designs-grid">
@@ -180,6 +182,42 @@
       <div class="design-desc">Full-bleed cinematic experience. 100vh hero with letterbox bars and a backdrop image slot — swap in a photo of the future setting. Image-divider strips between sections, floating pill nav, horizontal swipe carousel, waveform podcast player, and a full-bleed host portrait split. Built for photos.</div>
       <div class="design-fonts">Fonts: <span>Cinzel Decorative + Crimson Pro</span></div>
       <a href="design-7-sacred-cinema.html" class="open-btn" target="_blank">Open Design 7 →</a>
+    </div>
+  </div>
+
+  <!-- Design 8 -->
+  <div class="design-card">
+    <div class="design-preview preview-8">🗺</div>
+    <div class="design-info">
+      <div class="design-num">Design 08</div>
+      <div class="design-name">Pilgrim Atlas</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#EFE5D0" title="Parchment"></div>
+        <div class="swatch" style="background:#50766E" title="Oxidized teal"></div>
+        <div class="swatch" style="background:#B8633C" title="Rust"></div>
+        <div class="swatch" style="background:#23343A" title="Ink"></div>
+      </div>
+      <div class="design-desc">Map-room and field-guide concept. The whole site becomes a guided route with a sticky navigation rail, waypoint cards, and a journey-first mental model that still keeps the emergency join links obvious.</div>
+      <div class="design-fonts">Fonts: <span>Marcellus + Alegreya Sans</span></div>
+      <a href="design-8-pilgrim-atlas.html" class="open-btn" target="_blank">Open Design 8 →</a>
+    </div>
+  </div>
+
+  <!-- Design 9 -->
+  <div class="design-card">
+    <div class="design-preview preview-9">📟</div>
+    <div class="design-info">
+      <div class="design-num">Design 09</div>
+      <div class="design-name">Beacon Console</div>
+      <div class="design-palette">
+        <div class="swatch" style="background:#0D1110" title="Console black"></div>
+        <div class="swatch" style="background:#202927" title="Gunmetal"></div>
+        <div class="swatch" style="background:#FF7A00" title="Signal orange"></div>
+        <div class="swatch" style="background:#9CFF57" title="Status green"></div>
+      </div>
+      <div class="design-desc">Operations-desk dashboard. Dense, utility-first modules with loud labels, status readouts, and hardware-inspired controls. It feels more like mission control than a conventional ministry homepage.</div>
+      <div class="design-fonts">Fonts: <span>Archivo Black + Space Mono</span></div>
+      <a href="design-9-beacon-console.html" class="open-btn" target="_blank">Open Design 9 →</a>
     </div>
   </div>
 
